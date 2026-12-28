@@ -8,22 +8,14 @@ import (
 	"path"
 	"path/filepath"
 
+	"github.com/Chanadu/backup-tui/cmd/utils"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/pkg/sftp"
-	"golang.org/x/crypto/ssh"
 )
 
 // connectSSH establishes SSH and SFTP connections to the remote server
 func (m *UploadBackupsModel) connectSSH() error {
-	config := &ssh.ClientConfig{
-		User: m.data.User,
-		Auth: []ssh.AuthMethod{
-			ssh.Password(m.data.Password),
-		},
-		HostKeyCallback: ssh.InsecureIgnoreHostKey(),
-		Timeout:         5 * 1e9,
-	}
-	client, err := ssh.Dial("tcp", m.data.Server+":22", config)
+	client, err := utils.DialSSH(m.data.User, m.data.Server, m.data.Password)
 	if err != nil {
 		return err
 	}

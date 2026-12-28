@@ -8,6 +8,7 @@ require (
 	github.com/charmbracelet/lipgloss v1.1.0
 	github.com/dustin/go-humanize v1.0.1
 	github.com/pkg/sftp v1.13.10
+	github.com/skeema/knownhosts v1.3.2
 	golang.org/x/crypto v0.47.0
 )
 

@@ -93,7 +93,7 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.stage++
 		m.paramsData = msg.Data
 		m.checkModel = checkserver.InitialCheckServerModel(m.paramsData)
-		log.Printf("Input Data Collected: %v, %s", m.paramsData, m.stage)
+		log.Printf("Input Data Collected: %s", m.stage)
 		m.inputsModel.SetCurrentIndex(0)
 		// Save parameters to config (password is not saved)
 		err := config.SaveConfig(m.paramsData.User, m.paramsData.Server, m.paramsData.BackupPath, m.paramsData.Debug, m.paramsData.Commands, m.paramsData.Progress)

@@ -7,6 +7,7 @@ import (
 
 	"github.com/Chanadu/backup-tui/cmd/parameters"
 	"github.com/Chanadu/backup-tui/cmd/styles"
+	"github.com/Chanadu/backup-tui/cmd/utils"
 	tea "github.com/charmbracelet/bubbletea"
 	"golang.org/x/crypto/ssh"
 )
@@ -63,17 +64,8 @@ type CheckServerModel struct {
 
 func (m *CheckServerModel) checkServer() tea.Msg {
 	log.Println("checking server")
-	config := &ssh.ClientConfig{
-		User: m.data.User,
-		Auth: []ssh.AuthMethod{
-			ssh.Password(m.data.Password),
-		},
-		HostKeyCallback: ssh.InsecureIgnoreHostKey(),
-		Timeout:         5 * 1e9,
-	}
 
-	client, err := ssh.Dial("tcp", m.data.Server+":22", config)
-
+	client, err := utils.DialSSH(m.data.User, m.data.Server, m.data.Password)
 	if err != nil {
 		log.Printf("Connection failed")
 		log.Printf("error: %v", err)
@@ -122,7 +114,6 @@ func (m CheckServerModel) Update(msg tea.Msg) (CheckServerModel, tea.Cmd) {
 			break
 		}
 		strMsg := msg.String()
-		log.Printf("Got keypress, %s", msg.String())
 
 		switch strMsg {
 		case "enter":
